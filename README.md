@@ -11,6 +11,14 @@ the shared control page and forwards commands to the other two boards.
 
 ## Build and upload
 
+Clone into a directory named `camilo` so Arduino's sketch folder matches
+`camilo.ino`.
+
+```sh
+git clone git@github.com:Niburume/camilo_flaktar.git camilo
+cd camilo
+```
+
 1. Install the ESP8266 Arduino core. Version 3.1.2 was used for these builds.
 2. Open `camilo.ino` from the `camilo` directory. Select **NodeMCU 1.0 (ESP-12E Module)**.
 3. Copy `secrets.h.example` to `secrets.h` and enter the Wi-Fi network name and
