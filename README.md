@@ -21,10 +21,10 @@ cd camilo
 
 1. Install the ESP8266 Arduino core. Version 3.1.2 was used for these builds.
 2. Open `camilo.ino` from the `camilo` directory. Select **NodeMCU 1.0 (ESP-12E Module)**.
-3. Before compiling or flashing, copy `secrets.h.example` to `secrets.h`.
-   In `secrets.h`, set `WIFI_SSID` to your Wi-Fi network name and
-   `WIFI_PASSWORD` to its password. Use the same settings for all three boards.
-   Git ignores this local file.
+3. Open the included `secrets.h` and replace `YOUR_WIFI_SSID` and
+   `YOUR_WIFI_PASSWORD` with your own Wi-Fi settings before building.
+   Use the same settings for all three boards. Keep these edits local
+   and exclude `secrets.h` when committing your changes.
 4. Set `FAN_NUMBER` in `fan_config.h` to match the board connected over USB.
    Build and upload separately for each board.
 

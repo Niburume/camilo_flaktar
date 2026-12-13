@@ -7,7 +7,9 @@
 #include "page.h"
 #include "relay_control.h"
 
-static_assert(sizeof(WIFI_SSID) > 1, "Set WIFI_SSID and WIFI_PASSWORD in secrets.h before building.");
+static_assert(sizeof(WIFI_SSID) > 1 && __builtin_strcmp(WIFI_SSID, "YOUR_WIFI_SSID") != 0 &&
+              __builtin_strcmp(WIFI_PASSWORD, "YOUR_WIFI_PASSWORD") != 0,
+              "Replace the example Wi-Fi settings in secrets.h before building.");
 
 constexpr uint8_t SPEED_PINS[] = {D1, D2, D5, D6, D7};
 constexpr uint8_t ENABLE_PIN = D8;
