@@ -15,14 +15,16 @@ Clone into a directory named `camilo` so Arduino's sketch folder matches
 `camilo.ino`.
 
 ```sh
-git clone git@github.com:Niburume/camilo_flaktar.git camilo
+git clone https://github.com/Niburume/camilo_flaktar.git camilo
 cd camilo
 ```
 
 1. Install the ESP8266 Arduino core. Version 3.1.2 was used for these builds.
 2. Open `camilo.ino` from the `camilo` directory. Select **NodeMCU 1.0 (ESP-12E Module)**.
-3. Copy `secrets.h.example` to `secrets.h` and enter the Wi-Fi network name and
-   password there. Git ignores the local file.
+3. Before compiling or flashing, copy `secrets.h.example` to `secrets.h`.
+   In `secrets.h`, set `WIFI_SSID` to your Wi-Fi network name and
+   `WIFI_PASSWORD` to its password. Use the same settings for all three boards.
+   Git ignores this local file.
 4. Set `FAN_NUMBER` in `fan_config.h` to match the board connected over USB.
    Build and upload separately for each board.
 
@@ -37,8 +39,8 @@ arduino-cli upload --fqbn esp8266:esp8266:nodemcuv2 \
   --port /dev/cu.usbserial-110 --input-file build/fan-2/camilo.ino.bin
 ```
 
-Replace the example USB port with the port for the selected board. Keep the
-three firmware binaries separate from the source repository.
+Replace the example USB port with the port for the selected board. Build each firmware binary locally. The binary contains the Wi-Fi settings
+used for that build.
 
 ## Operation
 
